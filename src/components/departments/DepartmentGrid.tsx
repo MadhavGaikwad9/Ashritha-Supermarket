@@ -1,5 +1,5 @@
 
-import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 import { departments } from "@/data/departments";
 
 export default function DepartmentGrid() {
@@ -34,12 +34,13 @@ export default function DepartmentGrid() {
               className="group overflow-hidden rounded-2xl border border-[#EAECE6] bg-white transition duration-300 hover:-translate-y-1 hover:border-[#14583F]/30 hover:shadow-xl"
             >
               {/* Department Image */}
-              <div className="h-56 overflow-hidden bg-[#F4F6F1]">
-                <img
+              <div className="relative h-56 overflow-hidden bg-[#F4F6F1]">
+                <Image
                   src={department.image}
                   alt={department.imageAlt}
-                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                  loading="lazy"
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover transition duration-500 group-hover:scale-105"
                 />
               </div>
 
@@ -53,19 +54,6 @@ export default function DepartmentGrid() {
                   {department.description}
                 </p>
 
-                {/* Discover Link */}
-                <a
-                  href={department.href}
-                  className="mt-6 flex items-center justify-between border-t border-[#EAECE6] pt-4"
-                >
-                  <span className="text-xs font-bold text-[#14583F]">
-                    Discover Department
-                  </span>
-
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#E8F1E6] text-[#14583F] transition group-hover:bg-[#14583F] group-hover:text-white">
-                    <ArrowUpRight size={18} />
-                  </span>
-                </a>
               </div>
             </article>
           ))}

@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 };
 export default function ContactPage() {
   return (
-    <main className="bg-white">
+    <div className="bg-white">
 
       <section className="bg-[#102d25] px-6 py-24 text-white">
         <div className="mx-auto max-w-7xl">
@@ -38,7 +38,7 @@ export default function ContactPage() {
           </p>
 
           <h1 className="mt-5 max-w-3xl text-4xl font-bold sm:text-6xl">
-            We're here to make things easier.
+            We&apos;re here to make things easier.
           </h1>
 
           <p className="mt-6 max-w-2xl leading-8 text-gray-300">
@@ -112,6 +112,6 @@ export default function ContactPage() {
         </div>
       </section>
 
-    </main>
+    </div>
   );
 }

@@ -22,6 +22,12 @@ export default function ExperienceCTA() {
           Explore Departments
           <ArrowRight size={18} />
         </Link>
+        <Link
+          href="/stores"
+          className="ml-3 mt-8 inline-flex items-center gap-3 rounded-full border border-white px-7 py-4 font-semibold text-white"
+        >
+          Find a Store
+        </Link>
       </div>
     </section>
   );

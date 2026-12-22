@@ -5,7 +5,7 @@ import { ArrowRight, ShoppingBasket } from "lucide-react";
 export default function DepartmentHero() {
   return (
     <section className="overflow-hidden bg-[#FFFAEF] px-4 py-16 sm:px-6 lg:px-8">
-      <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2">
+      <div className="mx-auto max-w-7xl">
 
         <div>
           <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-[#E8F1E6] px-4 py-2 text-xs font-bold text-[#14583F]">
@@ -35,19 +35,6 @@ export default function DepartmentHero() {
           </Link>
         </div>
 
-        <div className="relative flex min-h-[320px] items-center justify-center overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#DCEBD5] to-[#85AD81] p-8">
-          <div className="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-[#FFBF38]/40 blur-3xl" />
-
-          <div className="relative text-center">
-            <div className="text-8xl sm:text-9xl">🛍️</div>
-            <h2 className="mt-5 text-2xl font-extrabold text-[#14583F]">
-              Discover More
-            </h2>
-            <p className="mt-2 text-sm text-[#315D3E]">
-              Your everyday shopping destination
-            </p>
-          </div>
-        </div>
 
       </div>
     </section>

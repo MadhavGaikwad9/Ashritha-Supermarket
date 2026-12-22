@@ -1,17 +1,7 @@
 
 import Link from "next/link";
 import { MapPin, Phone, Mail, ArrowUpRight } from "lucide-react";
-
-const footerLinks = [
-  { label: "Home", href: "/" },
-  { label: "Departments", href: "/departments" },
-  { label: "Experience", href: "/experience" },
-  { label: "Our Stores", href: "/stores" },
-  { label: "About Us", href: "/about" },
-  { label: "Offers", href: "/offers" },
-  { label: "Contact", href: "/contact" },
-  { label: "Privacy Policy", href: "/privacy" },
-];
+import { navigation } from "@/data/navigation";
 
 export default function Footer() {
   return (
@@ -38,9 +28,8 @@ export default function Footer() {
           </Link>
 
           <p className="mt-5 max-w-xs text-sm leading-7 text-white/70">
-            Your trusted neighbourhood supermarket, bringing
-            freshness, quality and everyday essentials closer
-            to your family.
+            Part of Ashritha Group. Discover departments,
+            in-store experience and sample store information.
           </p>
         </div>
 
@@ -52,7 +41,7 @@ export default function Footer() {
 
           <nav aria-label="Footer navigation">
             <ul className="space-y-3">
-              {footerLinks.map((link) => (
+              {navigation.footer.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}

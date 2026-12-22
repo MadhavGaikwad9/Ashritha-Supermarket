@@ -28,6 +28,30 @@ export default function StoreCard({
         {store.description}
       </p>
 
+      {store.address && (
+        <p className="mt-4 text-sm leading-6 text-gray-700">
+          <strong>Address:</strong> {store.address}
+        </p>
+      )}
+      {store.openingHours && (
+        <p className="mt-2 text-sm leading-6 text-gray-700">
+          <strong>Opening hours:</strong> {store.openingHours}
+        </p>
+      )}
+      {store.facilities && store.facilities.length > 0 && (
+        <p className="mt-2 text-sm leading-6 text-gray-700">
+          <strong>Facilities:</strong> {store.facilities.join(", ")}
+        </p>
+      )}
+      {store.directionsUrl && (
+        <a
+          href={store.directionsUrl}
+          className="mt-5 inline-flex min-h-11 items-center rounded-lg border border-leaf px-4 py-3 text-sm font-bold text-leaf"
+        >
+          Get directions
+        </a>
+      )}
+
     </article>
   );
 }

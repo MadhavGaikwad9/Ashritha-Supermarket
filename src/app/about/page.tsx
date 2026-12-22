@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 };
 export default function AboutPage() {
   return (
-    <main className="bg-white">
+    <div className="bg-white">
 
       {/* Hero */}
       <section className="bg-[#102d25] px-6 py-24 text-white">
@@ -77,6 +77,11 @@ export default function AboutPage() {
               Ashritha Supermarket is presented as a
               convenient destination for everyday shopping,
               bringing multiple product departments together.
+            </p>
+            <p>
+              Ashritha Supermarket is part of Ashritha Group.
+              This corporate website introduces the brand,
+              its departments and the in-store experience.
             </p>
 
             <p>
@@ -160,6 +165,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-    </main>
+    </div>
   );
 }

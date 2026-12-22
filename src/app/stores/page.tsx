@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 
 import Container from "@/components/shared/Container";
 import SectionHeading from "@/components/shared/SectionHeading";
-import StoreCard from "@/components/shared/StoreCard";
 import ButtonLink from "@/components/shared/ButtonLink";
+import StoreDirectory from "@/components/stores/StoreDirectory";
 
 import { stores } from "@/data/stores";
 
 export const metadata: Metadata = {
-  title: "Our Experience | Ashritha Supermarket",
+  title: "Stores | Ashritha Supermarket",
   description:
-    "Discover the Ashritha Supermarket shopping experience, built around freshness, quality, and customer satisfaction.",
+    "Search the informational Ashritha Supermarket sample store directory.",
 };
 
 export default function StoresPage() {
@@ -24,16 +24,9 @@ export default function StoresPage() {
           description="Explore our informational sample store directory."
         />
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
+        <h1 className="sr-only">Ashritha Supermarket store directory</h1>
 
-          {stores.map((store) => (
-            <StoreCard
-              key={store.id}
-              store={store}
-            />
-          ))}
-
-        </div>
+        <StoreDirectory stores={stores} />
 
         <div className="mt-12">
           <ButtonLink href="/contact">

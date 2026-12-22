@@ -50,14 +50,13 @@ describe("Navbar Component", () => {
       "Home",
       "Departments",
       "Experience",
-      "Our Stores",
-      "About Us",
-      "Offers",
+      "Stores",
+      "About",
       "Contact",
     ].forEach((name) => {
       expect(
-        screen.getByRole("link", { name, hidden: true })
-      ).toBeInTheDocument();
+        screen.getAllByRole("link", { name, hidden: true }).length
+      ).toBeGreaterThan(0);
     });
   });
 
@@ -72,6 +71,19 @@ describe("Navbar Component", () => {
     });
 
     expect(activeLink).toHaveAttribute("aria-current", "page");
+  });
+
+  it("should highlight the parent link for nested routes", () => {
+    mockUsePathname.mockReturnValue("/departments/produce");
+
+    render(<Navbar />);
+
+    expect(
+      screen.getByRole("link", { name: "Departments", hidden: true }),
+    ).toHaveAttribute("aria-current", "page");
+    expect(
+      screen.getByRole("link", { name: "Home", hidden: true }),
+    ).not.toHaveAttribute("aria-current");
   });
 
   it("should open the mobile navigation menu", () => {

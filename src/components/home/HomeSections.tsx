@@ -1,4 +1,4 @@
-
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -12,6 +12,7 @@ import {
   Store,
   Clock3,
 } from "lucide-react";
+import { stores } from "@/data/stores";
 
 // Reusable section heading
 function SectionHeading({
@@ -80,19 +81,20 @@ const departments = [
   },
 ];
 
-// Hero section
+
 function HeroSection() {
   return (
     <section className="overflow-hidden bg-[#FFFAEF]">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-2 lg:px-8">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-2 lg:px-8">
 
+        {/* Left Content */}
         <div>
-          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#DCE5D8] bg-white px-4 py-2 text-xs font-bold text-[#14583F]">
-            <Sparkles size={15} />
+          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#DCE5D8] bg-white px-5 py-3 text-xs font-bold text-[#14583F]">
+            <Sparkles size={16} />
             YOUR NEIGHBOURHOOD SUPERMARKET
           </div>
 
-          <h1 className="max-w-xl text-5xl font-extrabold leading-[1.12] tracking-tight text-[#192E25] sm:text-6xl lg:text-7xl">
+          <h1 className="max-w-xl text-5xl font-extrabold leading-[1.08] tracking-tight text-[#192E25] sm:text-6xl lg:text-7xl">
             Everyday Shopping,
             <span className="block text-[#14583F]">
               Made Better.
@@ -108,7 +110,7 @@ function HeroSection() {
           <div className="mt-9 flex flex-wrap gap-4">
             <Link
               href="/departments"
-              className="inline-flex items-center gap-3 rounded-full bg-[#14583F] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#0E4330]"
+              className="inline-flex items-center gap-3 rounded-full bg-[#14583F] px-7 py-4 text-sm font-bold text-white shadow-lg transition hover:-translate-y-1 hover:bg-[#0E4330]"
             >
               Explore Departments
               <ArrowRight size={18} />
@@ -116,69 +118,31 @@ function HeroSection() {
 
             <Link
               href="/stores"
-              className="inline-flex items-center gap-2 rounded-full border border-[#14583F]/25 px-7 py-4 text-sm font-bold text-[#14583F] transition hover:bg-[#EAF1E9]"
+              className="inline-flex items-center gap-2 rounded-full border border-[#14583F]/30 px-7 py-4 text-sm font-bold text-[#14583F] transition hover:bg-[#EAF1E9]"
             >
-              <MapPin size={17} />
+              <MapPin size={18} />
               Find Our Stores
             </Link>
           </div>
-
-          <div className="mt-12 flex flex-wrap gap-x-8 gap-y-4">
-            <div>
-              <p className="text-xl font-extrabold text-[#14583F]">
-                Quality
-              </p>
-              <p className="mt-1 text-xs text-[#657268]">
-                You can trust
-              </p>
-            </div>
-
-            <div className="border-l border-[#D8D9CD] pl-8">
-              <p className="text-xl font-extrabold text-[#14583F]">
-                Freshness
-              </p>
-              <p className="mt-1 text-xs text-[#657268]">
-                Every day
-              </p>
-            </div>
-
-            <div className="border-l border-[#D8D9CD] pl-8">
-              <p className="text-xl font-extrabold text-[#14583F]">
-                Value
-              </p>
-              <p className="mt-1 text-xs text-[#657268]">
-                Every visit
-              </p>
-            </div>
-          </div>
         </div>
 
-        {/* Image placeholder - replace with official image later */}
+        {/* Right Visual */}
         <div className="relative mx-auto w-full max-w-xl">
-          <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#DCEBD5] via-[#B9D6AD] to-[#6C9A72]">
-            <div className="absolute -right-10 -top-12 h-64 w-64 rounded-full bg-[#FFBF38]/40 blur-2xl" />
-            <div className="absolute -bottom-16 -left-10 h-64 w-64 rounded-full bg-[#14583F]/25 blur-2xl" />
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#DCEBD5] to-[#6C9A72]">
 
-            <div className="relative text-center">
-              <div className="text-8xl sm:text-9xl">
-                🥬
-              </div>
-              <p className="mt-4 text-2xl font-extrabold text-[#14583F]">
-                Freshness Starts Here
-              </p>
-              <p className="mt-2 text-sm font-medium text-[#315D3E]">
-                Quality for every family
-              </p>
-            </div>
+            <Image
+              src="/images/hero/supermarket-cart.png"
+              alt="Fresh groceries in a supermarket shopping trolley"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover"
+            />
 
-            <div className="absolute bottom-5 left-5 rounded-2xl bg-white/90 px-5 py-3 shadow-lg backdrop-blur">
-              <p className="text-xs font-bold text-[#14583F]">
-                A BETTER WAY TO SHOP
-              </p>
-            </div>
           </div>
 
-          <div className="absolute -right-3 -top-5 flex h-20 w-20 items-center justify-center rounded-full bg-[#FFBF38] text-center text-xs font-extrabold leading-4 text-[#192E25] shadow-lg sm:-right-5 sm:h-24 sm:w-24">
+          {/* Fresh Badge */}
+          <div className="absolute -right-3 -top-5 flex h-20 w-20 items-center justify-center rounded-full bg-[#FFBF38] text-center text-xs font-extrabold leading-4 text-[#192E25] shadow-xl sm:-right-5 sm:h-24 sm:w-24">
             FRESH
             <br />
             EVERY DAY
@@ -188,6 +152,49 @@ function HeroSection() {
     </section>
   );
 }
+
+function BenefitsStrip() {
+  const benefits = [
+    { icon: BadgeCheck, title: "Premium Quality", subtitle: "Products" },
+    { icon: Sparkles, title: "Great Prices", subtitle: "Always" },
+    { icon: ShoppingBasket, title: "A Better Shopping", subtitle: "Experience" },
+    { icon: Store, title: "Closer to Home", subtitle: "" },
+  ];
+
+  return (
+    <section className="border-y border-[#E8E4D9] bg-[#FFFAEF] px-4 py-7 sm:px-6 lg:px-8">
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 md:grid-cols-4">
+        {benefits.map((benefit) => {
+          const Icon = benefit.icon;
+
+          return (
+            <div
+              key={benefit.title}
+              className="flex items-center gap-4"
+            >
+              <Icon
+                size={34}
+                className="shrink-0 text-[#14583F]"
+              />
+
+              <div>
+                <p className="font-bold text-[#192E25]">
+                  {benefit.title}
+                </p>
+                {benefit.subtitle && (
+                  <p className="text-sm text-[#657268]">
+                    {benefit.subtitle}
+                  </p>
+                )}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 
 // Department showcase
 function DepartmentSection() {
@@ -431,16 +438,23 @@ function StorePreviewSection() {
           </Link>
         </div>
 
-        {/* Location visual placeholder */}
+        {/* Informational sample store preview */}
         <div className="flex min-h-[250px] items-center justify-center rounded-2xl border border-white/20 bg-white/10 p-8">
-          <div className="text-center">
-            <MapPin size={58} className="mx-auto text-[#FFBF38]" />
-            <p className="mt-5 text-xl font-extrabold">
-              Visit Ashritha
+          <div className="w-full">
+            <p className="mb-4 text-center text-xs font-bold uppercase tracking-widest text-[#FFBF38]">
+              Fictional sample stores
             </p>
-            <p className="mt-2 text-sm text-white/70">
-              Discover our store locations
-            </p>
+            <div className="grid gap-3">
+              {stores.map((store) => (
+                <div
+                  key={store.id}
+                  className="rounded-xl bg-white/10 px-4 py-3"
+                >
+                  <p className="font-bold">{store.name}</p>
+                  <p className="mt-1 text-sm text-white/70">{store.area}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
@@ -482,11 +496,11 @@ function FinalCTA() {
   );
 }
 
-// Homepage sections
 export default function HomeSections() {
   return (
     <>
       <HeroSection />
+      <BenefitsStrip />
       <DepartmentSection />
       <WhyChooseSection />
       <ExperienceSection />

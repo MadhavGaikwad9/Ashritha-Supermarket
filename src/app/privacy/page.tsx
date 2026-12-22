@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description:
-    "Read the Ashritha Supermarket website privacy policy.",
+  description: "Draft static-site privacy disclosure for Ashritha Supermarket.",
 };
 export default function PrivacyPage() {
   return (
-    <main className="bg-white">
+    <div className="bg-white">
 
       <section className="bg-[#102d25] px-6 py-20 text-white">
         <div className="mx-auto max-w-7xl">
@@ -20,8 +19,7 @@ export default function PrivacyPage() {
           </h1>
 
           <p className="mt-5 max-w-2xl leading-8 text-gray-300">
-            Learn about the information associated with
-            your use of the Ashritha Supermarket website.
+            Draft policy — this informational website is subject to final client approval.
           </p>
 
         </div>
@@ -36,9 +34,9 @@ export default function PrivacyPage() {
             </h2>
 
             <p className="mt-4 leading-8 text-gray-600">
-              This Privacy Policy explains how the Ashritha
-              Supermarket website handles information when
-              visitors access and use its pages.
+              This draft explains how the Ashritha Supermarket website
+              handles information while remaining an informational,
+              static website.
             </p>
           </article>
 
@@ -48,10 +46,9 @@ export default function PrivacyPage() {
             </h2>
 
             <p className="mt-4 leading-8 text-gray-600">
-              The information collected depends on the
-              features enabled on the website. Website
-              analytics, hosting logs and third-party
-              integrations should be disclosed here when used.
+              The website does not collect or transmit personal information
+              through forms or account features. It does not provide
+              shopping-list, ordering or customer-registration services.
             </p>
           </article>
 
@@ -61,9 +58,10 @@ export default function PrivacyPage() {
             </h2>
 
             <p className="mt-4 leading-8 text-gray-600">
-              Any cookies, analytics technologies or
-              third-party tracking services used by the
-              website should be identified and explained.
+              The website is not configured to use shopping-list storage,
+              browser local storage, analytics or tracking technologies.
+              This disclosure must be rechecked after deployment if
+              hosting analytics are enabled.
             </p>
           </article>
 
@@ -73,9 +71,9 @@ export default function PrivacyPage() {
             </h2>
 
             <p className="mt-4 leading-8 text-gray-600">
-              Appropriate technical and organizational
-              measures should be used to protect information
-              processed through the website.
+              Since no personal information is submitted through this
+              website, no user profile or application database is maintained.
+              Final security and data-handling language requires approval.
             </p>
           </article>
 
@@ -85,15 +83,15 @@ export default function PrivacyPage() {
             </h2>
 
             <p className="mt-4 leading-8 text-gray-600">
-              For privacy-related questions, visitors can
-              refer to the verified contact information
-              published on the Contact page.
+              For privacy-related questions, refer to the Contact page.
+              Verified phone numbers and email addresses should appear
+              there only after they are supplied and approved.
             </p>
           </article>
 
         </div>
       </section>
 
-    </main>
+    </div>
   );
 }
