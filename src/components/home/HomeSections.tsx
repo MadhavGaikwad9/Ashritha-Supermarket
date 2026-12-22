@@ -46,38 +46,44 @@ const departments = [
   {
     name: "Fresh Fruits",
     subtitle: "Nature's sweetest picks",
-    icon: "🍎",
-    color: "bg-[#FBE8DC]",
+    image:
+      "https://images.unsplash.com/photo-1619566636858-adf3ef46400b?auto=format&fit=crop&w=800&q=85",
+    imageAlt: "Assorted fresh fruits in a market basket",
   },
   {
     name: "Vegetables",
     subtitle: "Fresh from the farm",
-    icon: "🥦",
-    color: "bg-[#E2F0DF]",
+    image:
+      "https://images.unsplash.com/photo-1597362925123-77861d3fbac7?auto=format&fit=crop&w=800&q=85",
+    imageAlt: "Assortment of fresh vegetables",
   },
   {
     name: "Daily Groceries",
     subtitle: "Everyday essentials",
-    icon: "🛒",
-    color: "bg-[#F8EBCB]",
+    image:
+      "https://images.unsplash.com/photo-1564894809611-1742fc40ed80?auto=format&fit=crop&w=800&q=85",
+    imageAlt: "Assorted dried beans and pantry staples",
   },
   {
     name: "Dairy Products",
     subtitle: "Freshness in every sip",
-    icon: "🥛",
-    color: "bg-[#E1EDF8]",
+    image:
+      "https://images.unsplash.com/photo-1635436338433-89747d0ca0ef?auto=format&fit=crop&w=800&q=85",
+    imageAlt: "Bottle of fresh milk",
   },
   {
     name: "Bakery",
     subtitle: "Deliciously baked",
-    icon: "🥐",
-    color: "bg-[#F4E5D6]",
+    image:
+      "https://images.unsplash.com/photo-1608198093002-ad4e005484ec?auto=format&fit=crop&w=800&q=85",
+    imageAlt: "Freshly baked bread",
   },
   {
     name: "Beverages",
     subtitle: "Refresh your day",
-    icon: "🥤",
-    color: "bg-[#F5E1E8]",
+    image:
+      "https://images.unsplash.com/photo-1625865019845-7b2c89b8a8a9?auto=format&fit=crop&w=800&q=85",
+    imageAlt: "Colorful bottled beverages",
   },
 ];
 
@@ -214,10 +220,15 @@ function DepartmentSection() {
               href="/departments"
               className="group flex items-center gap-5 rounded-2xl border border-[#EAECE6] bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-[#14583F]/30 hover:shadow-lg"
             >
-              <div
-                className={`flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl text-4xl ${department.color}`}
-              >
-                {department.icon}
+              <div className="h-20 w-20 shrink-0 overflow-hidden rounded-2xl">
+                {/* eslint-disable-next-line @next/next/no-img-element -- Plain img tags are required for these remote photos. */}
+                <img
+                  src={department.image}
+                  alt={department.imageAlt}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  style={{ height: "100%" }}
+                />
               </div>
 
               <div className="min-w-0 flex-1">
@@ -328,19 +339,32 @@ function ExperienceSection() {
     <section className="bg-white px-4 py-20 sm:px-6 lg:px-8">
       <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
 
-        <div className="relative flex min-h-[350px] items-center justify-center overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#F9E9C7] to-[#E9B86E] p-8">
-          <div className="absolute -left-16 -top-16 h-60 w-60 rounded-full bg-white/30 blur-2xl" />
+<div className="group relative min-h-[350px] overflow-hidden rounded-[2rem] bg-[#E8F1E6] sm:min-h-[430px]">
 
-          <div className="relative text-center">
-            <div className="text-8xl sm:text-9xl">🛍️</div>
-            <h3 className="mt-5 text-2xl font-extrabold text-[#192E25]">
-              Your Shopping Destination
-            </h3>
-            <p className="mt-2 text-sm text-[#5E5545]">
-              Discover a better everyday experience.
-            </p>
-          </div>
-        </div>
+  <img
+    src="https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=1200&q=85"
+    alt="Modern supermarket grocery aisles"
+    loading="lazy"
+    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+  />
+
+  <div className="absolute inset-0 bg-gradient-to-t from-[#192E25]/70 via-transparent to-transparent" />
+
+  <div className="absolute bottom-0 left-0 p-8 text-white sm:p-10">
+    <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-[#FFBF38]">
+      Welcome to Ashritha
+    </p>
+
+    <h3 className="text-2xl font-extrabold sm:text-3xl">
+      Your Shopping Destination
+    </h3>
+
+    <p className="mt-2 text-sm text-white/90">
+      Discover a better everyday experience.
+    </p>
+  </div>
+</div>
+
 
         <div>
           <p className="mb-3 text-xs font-extrabold uppercase tracking-[0.25em] text-[#B63824]">
