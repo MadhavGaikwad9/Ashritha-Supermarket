@@ -1,0 +1,497 @@
+
+import Link from "next/link";
+import {
+  ArrowRight,
+  MapPin,
+  Leaf,
+  ShieldCheck,
+  HeartHandshake,
+  BadgeCheck,
+  ShoppingBasket,
+  Sparkles,
+  Store,
+  Clock3,
+} from "lucide-react";
+
+// Reusable section heading
+function SectionHeading({
+  eyebrow,
+  title,
+  description,
+}: {
+  eyebrow: string;
+  title: string;
+  description: string;
+}) {
+  return (
+    <div className="mb-12 max-w-2xl">
+      <p className="mb-3 text-xs font-extrabold uppercase tracking-[0.25em] text-[#B63824]">
+        {eyebrow}
+      </p>
+
+      <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-[#192E25] sm:text-4xl">
+        {title}
+      </h2>
+
+      <p className="mt-4 text-base leading-7 text-[#657268]">
+        {description}
+      </p>
+    </div>
+  );
+}
+
+// Department data
+const departments = [
+  {
+    name: "Fresh Fruits",
+    subtitle: "Nature's sweetest picks",
+    icon: "🍎",
+    color: "bg-[#FBE8DC]",
+  },
+  {
+    name: "Vegetables",
+    subtitle: "Fresh from the farm",
+    icon: "🥦",
+    color: "bg-[#E2F0DF]",
+  },
+  {
+    name: "Daily Groceries",
+    subtitle: "Everyday essentials",
+    icon: "🛒",
+    color: "bg-[#F8EBCB]",
+  },
+  {
+    name: "Dairy Products",
+    subtitle: "Freshness in every sip",
+    icon: "🥛",
+    color: "bg-[#E1EDF8]",
+  },
+  {
+    name: "Bakery",
+    subtitle: "Deliciously baked",
+    icon: "🥐",
+    color: "bg-[#F4E5D6]",
+  },
+  {
+    name: "Beverages",
+    subtitle: "Refresh your day",
+    icon: "🥤",
+    color: "bg-[#F5E1E8]",
+  },
+];
+
+// Hero section
+function HeroSection() {
+  return (
+    <section className="overflow-hidden bg-[#FFFAEF]">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-2 lg:px-8">
+
+        <div>
+          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#DCE5D8] bg-white px-4 py-2 text-xs font-bold text-[#14583F]">
+            <Sparkles size={15} />
+            YOUR NEIGHBOURHOOD SUPERMARKET
+          </div>
+
+          <h1 className="max-w-xl text-5xl font-extrabold leading-[1.12] tracking-tight text-[#192E25] sm:text-6xl lg:text-7xl">
+            Everyday Shopping,
+            <span className="block text-[#14583F]">
+              Made Better.
+            </span>
+          </h1>
+
+          <p className="mt-7 max-w-lg text-base leading-8 text-[#657268] sm:text-lg">
+            Discover quality products, everyday essentials and
+            a refreshing shopping experience at Ashritha
+            Supermarket. Everything you need, closer to home.
+          </p>
+
+          <div className="mt-9 flex flex-wrap gap-4">
+            <Link
+              href="/departments"
+              className="inline-flex items-center gap-3 rounded-full bg-[#14583F] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#0E4330]"
+            >
+              Explore Departments
+              <ArrowRight size={18} />
+            </Link>
+
+            <Link
+              href="/stores"
+              className="inline-flex items-center gap-2 rounded-full border border-[#14583F]/25 px-7 py-4 text-sm font-bold text-[#14583F] transition hover:bg-[#EAF1E9]"
+            >
+              <MapPin size={17} />
+              Find Our Stores
+            </Link>
+          </div>
+
+          <div className="mt-12 flex flex-wrap gap-x-8 gap-y-4">
+            <div>
+              <p className="text-xl font-extrabold text-[#14583F]">
+                Quality
+              </p>
+              <p className="mt-1 text-xs text-[#657268]">
+                You can trust
+              </p>
+            </div>
+
+            <div className="border-l border-[#D8D9CD] pl-8">
+              <p className="text-xl font-extrabold text-[#14583F]">
+                Freshness
+              </p>
+              <p className="mt-1 text-xs text-[#657268]">
+                Every day
+              </p>
+            </div>
+
+            <div className="border-l border-[#D8D9CD] pl-8">
+              <p className="text-xl font-extrabold text-[#14583F]">
+                Value
+              </p>
+              <p className="mt-1 text-xs text-[#657268]">
+                Every visit
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Image placeholder - replace with official image later */}
+        <div className="relative mx-auto w-full max-w-xl">
+          <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#DCEBD5] via-[#B9D6AD] to-[#6C9A72]">
+            <div className="absolute -right-10 -top-12 h-64 w-64 rounded-full bg-[#FFBF38]/40 blur-2xl" />
+            <div className="absolute -bottom-16 -left-10 h-64 w-64 rounded-full bg-[#14583F]/25 blur-2xl" />
+
+            <div className="relative text-center">
+              <div className="text-8xl sm:text-9xl">
+                🥬
+              </div>
+              <p className="mt-4 text-2xl font-extrabold text-[#14583F]">
+                Freshness Starts Here
+              </p>
+              <p className="mt-2 text-sm font-medium text-[#315D3E]">
+                Quality for every family
+              </p>
+            </div>
+
+            <div className="absolute bottom-5 left-5 rounded-2xl bg-white/90 px-5 py-3 shadow-lg backdrop-blur">
+              <p className="text-xs font-bold text-[#14583F]">
+                A BETTER WAY TO SHOP
+              </p>
+            </div>
+          </div>
+
+          <div className="absolute -right-3 -top-5 flex h-20 w-20 items-center justify-center rounded-full bg-[#FFBF38] text-center text-xs font-extrabold leading-4 text-[#192E25] shadow-lg sm:-right-5 sm:h-24 sm:w-24">
+            FRESH
+            <br />
+            EVERY DAY
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// Department showcase
+function DepartmentSection() {
+  return (
+    <section id="departments" className="bg-white px-4 py-20 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl">
+        <SectionHeading
+          eyebrow="Explore our selection"
+          title="Everything You Need, All in One Place."
+          description="From fresh produce to everyday essentials, discover the departments that make your shopping convenient."
+        />
+
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {departments.map((department) => (
+            <Link
+              key={department.name}
+              href="/departments"
+              className="group flex items-center gap-5 rounded-2xl border border-[#EAECE6] bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-[#14583F]/30 hover:shadow-lg"
+            >
+              <div
+                className={`flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl text-4xl ${department.color}`}
+              >
+                {department.icon}
+              </div>
+
+              <div className="min-w-0 flex-1">
+                <h3 className="font-extrabold text-[#192E25]">
+                  {department.name}
+                </h3>
+
+                <p className="mt-1 text-sm text-[#657268]">
+                  {department.subtitle}
+                </p>
+
+                <span className="mt-3 inline-flex items-center gap-2 text-xs font-bold text-[#14583F]">
+                  Explore
+                  <ArrowRight
+                    size={14}
+                    className="transition group-hover:translate-x-1"
+                  />
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+
+        <div className="mt-10 text-center">
+          <Link
+            href="/departments"
+            className="inline-flex items-center gap-2 font-bold text-[#14583F] hover:text-[#B63824]"
+          >
+            View All Departments
+            <ArrowRight size={18} />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// Why choose Ashritha
+function WhyChooseSection() {
+  const benefits = [
+    {
+      icon: Leaf,
+      title: "Quality Selection",
+      description:
+        "A carefully selected range of products for your everyday needs.",
+    },
+    {
+      icon: ShieldCheck,
+      title: "Trusted Shopping",
+      description:
+        "A shopping experience focused on quality and customer confidence.",
+    },
+    {
+      icon: HeartHandshake,
+      title: "Customer First",
+      description:
+        "We believe every customer deserves friendly and helpful service.",
+    },
+    {
+      icon: BadgeCheck,
+      title: "Everyday Value",
+      description:
+        "Explore products and essentials that bring value to your shopping.",
+    },
+  ];
+
+  return (
+    <section className="bg-[#F4F5ED] px-4 py-20 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl">
+        <SectionHeading
+          eyebrow="The Ashritha difference"
+          title="More Than Just a Supermarket."
+          description="We aim to make everyday shopping feel simple, welcoming and convenient for every family."
+        />
+
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {benefits.map((benefit) => {
+            const Icon = benefit.icon;
+
+            return (
+              <div
+                key={benefit.title}
+                className="rounded-2xl border border-[#E5E9DF] bg-white p-7 transition hover:-translate-y-1 hover:shadow-lg"
+              >
+                <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-[#E8F1E6] text-[#14583F]">
+                  <Icon size={27} />
+                </div>
+
+                <h3 className="text-lg font-extrabold text-[#192E25]">
+                  {benefit.title}
+                </h3>
+
+                <p className="mt-3 text-sm leading-7 text-[#657268]">
+                  {benefit.description}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// Shopping experience section
+function ExperienceSection() {
+  return (
+    <section className="bg-white px-4 py-20 sm:px-6 lg:px-8">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
+
+        <div className="relative flex min-h-[350px] items-center justify-center overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#F9E9C7] to-[#E9B86E] p-8">
+          <div className="absolute -left-16 -top-16 h-60 w-60 rounded-full bg-white/30 blur-2xl" />
+
+          <div className="relative text-center">
+            <div className="text-8xl sm:text-9xl">🛍️</div>
+            <h3 className="mt-5 text-2xl font-extrabold text-[#192E25]">
+              Your Shopping Destination
+            </h3>
+            <p className="mt-2 text-sm text-[#5E5545]">
+              Discover a better everyday experience.
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <p className="mb-3 text-xs font-extrabold uppercase tracking-[0.25em] text-[#B63824]">
+            A welcoming experience
+          </p>
+
+          <h2 className="text-3xl font-extrabold leading-tight text-[#192E25] sm:text-4xl">
+            Making Everyday Shopping Something to Enjoy.
+          </h2>
+
+          <p className="mt-6 text-base leading-8 text-[#657268]">
+            Shopping should be more than a routine. At Ashritha,
+            we want every visit to be comfortable, convenient
+            and enjoyable, with a selection designed around
+            your everyday needs.
+          </p>
+
+          <div className="mt-8 space-y-5">
+            <div className="flex items-start gap-4">
+              <ShoppingBasket className="mt-1 shrink-0 text-[#14583F]" />
+              <div>
+                <h3 className="font-bold text-[#192E25]">
+                  Everyday Essentials
+                </h3>
+                <p className="mt-1 text-sm text-[#657268]">
+                  Find the essentials you need for your home.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-4">
+              <Store className="mt-1 shrink-0 text-[#14583F]" />
+              <div>
+                <h3 className="font-bold text-[#192E25]">
+                  A Neighbourhood Destination
+                </h3>
+                <p className="mt-1 text-sm text-[#657268]">
+                  Discover a welcoming place for everyday shopping.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-4">
+              <Clock3 className="mt-1 shrink-0 text-[#14583F]" />
+              <div>
+                <h3 className="font-bold text-[#192E25]">
+                  Convenient Experience
+                </h3>
+                <p className="mt-1 text-sm text-[#657268]">
+                  Explore a range of products in one destination.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <Link
+            href="/experience"
+            className="mt-9 inline-flex items-center gap-2 rounded-full bg-[#14583F] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#0E4330]"
+          >
+            Discover Our Experience
+            <ArrowRight size={18} />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// Store preview
+function StorePreviewSection() {
+  return (
+    <section className="bg-[#FFFAEF] px-4 py-20 sm:px-6 lg:px-8">
+      <div className="mx-auto grid max-w-7xl items-center gap-10 rounded-[2rem] bg-[#14583F] p-8 text-white sm:p-12 lg:grid-cols-2 lg:p-16">
+
+        <div>
+          <p className="mb-3 text-xs font-extrabold uppercase tracking-[0.25em] text-[#FFBF38]">
+            Find us near you
+          </p>
+
+          <h2 className="text-3xl font-extrabold leading-tight sm:text-4xl">
+            Your Neighbourhood Store Is Closer Than You Think.
+          </h2>
+
+          <p className="mt-5 max-w-lg text-sm leading-8 text-white/75">
+            Looking for your nearest Ashritha Supermarket?
+            Explore our store information and plan your next visit.
+          </p>
+
+          <Link
+            href="/stores"
+            className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#FFBF38] px-7 py-4 text-sm font-bold text-[#192E25] transition hover:bg-white"
+          >
+            Find Our Stores
+            <MapPin size={18} />
+          </Link>
+        </div>
+
+        {/* Location visual placeholder */}
+        <div className="flex min-h-[250px] items-center justify-center rounded-2xl border border-white/20 bg-white/10 p-8">
+          <div className="text-center">
+            <MapPin size={58} className="mx-auto text-[#FFBF38]" />
+            <p className="mt-5 text-xl font-extrabold">
+              Visit Ashritha
+            </p>
+            <p className="mt-2 text-sm text-white/70">
+              Discover our store locations
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// Final CTA
+function FinalCTA() {
+  return (
+    <section className="bg-white px-4 py-20 text-center sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-3xl">
+        <div className="mb-5 inline-flex rounded-full bg-[#FFF1D0] p-4 text-[#14583F]">
+          <ShoppingBasket size={30} />
+        </div>
+
+        <p className="text-xs font-extrabold uppercase tracking-[0.25em] text-[#B63824]">
+          Your next visit starts here
+        </p>
+
+        <h2 className="mt-4 text-3xl font-extrabold leading-tight text-[#192E25] sm:text-5xl">
+          Good Shopping. Great Everyday Living.
+        </h2>
+
+        <p className="mx-auto mt-5 max-w-xl text-base leading-8 text-[#657268]">
+          Discover the Ashritha experience and explore everything
+          waiting for you at your neighbourhood supermarket.
+        </p>
+
+        <Link
+          href="/stores"
+          className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#14583F] px-8 py-4 text-sm font-bold text-white transition hover:bg-[#0E4330]"
+        >
+          Plan Your Visit
+          <ArrowRight size={18} />
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+// Homepage sections
+export default function HomeSections() {
+  return (
+    <>
+      <HeroSection />
+      <DepartmentSection />
+      <WhyChooseSection />
+      <ExperienceSection />
+      <StorePreviewSection />
+      <FinalCTA />
+    </>
+  );
+}
